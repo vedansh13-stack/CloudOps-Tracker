@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Search,
   Plus,
@@ -27,6 +27,12 @@ export default function Resources({
     const unique = Array.from(new Set(resources.map((r) => r.region))).sort();
     return ["All regions", ...unique];
   }, [resources]);
+
+  useEffect(() => {
+    if (!regions.includes(regionFilter)) {
+      setRegionFilter("All regions");
+    }
+  }, [regions, regionFilter]);
 
   const metrics = useMemo(() => {
     const withActive = resources.filter((r) =>

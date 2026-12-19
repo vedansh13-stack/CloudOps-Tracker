@@ -119,9 +119,10 @@ export default function IncidentChart({
                     outerRadius={88}
                     paddingAngle={nonZeroStatusData.length > 1 ? 3 : 0}
                     strokeWidth={0}
-                    onClick={(entry) =>
-                      onSelectStatus && onSelectStatus(entry.name)
-                    }
+                    onClick={(entry) => {
+                      const name = entry?.payload?.name || entry?.name;
+                      if (name && onSelectStatus) onSelectStatus(name);
+                    }}
                     style={{ cursor: onSelectStatus ? "pointer" : "default" }}
                   >
                     {nonZeroStatusData.map((entry) => (
@@ -226,9 +227,10 @@ export default function IncidentChart({
                   dataKey="value"
                   radius={[8, 8, 0, 0]}
                   maxBarSize={56}
-                  onClick={(entry) =>
-                    onSelectPriority && onSelectPriority(entry.name)
-                  }
+                  onClick={(entry) => {
+                    const name = entry?.payload?.name || entry?.name;
+                    if (name && onSelectPriority) onSelectPriority(name);
+                  }}
                   style={{ cursor: onSelectPriority ? "pointer" : "default" }}
                 >
                   {priorityData.map((entry) => (
